@@ -176,6 +176,33 @@ describe('g-emoji', function () {
         })
       })
 
+      describe('changing an applied tone', function () {
+        it('replaces the tone of an emoji that had a presentation code', function () {
+          // ☝🏽 index pointing up, tone
+          const original = '\u{261d}\u{1f3fd}'
+          // ☝🏿 index pointing up, tone
+          const expected = '\u{261d}\u{1f3ff}'
+          assertSingleTone(original, expected, 5)
+        })
+
+        it('replaces the tone of a sequence that had a presentation code', function () {
+          // 🕵🏿‍♀️ sleuth, tone, zwj, gender, variation 16
+          const original = '\u{1f575}\u{1f3ff}\u{200d}\u{2640}\u{fe0f}'
+          // 🕵🏻‍♀️ sleuth, tone, zwj, gender, variation 16
+          const expected = '\u{1f575}\u{1f3fb}\u{200d}\u{2640}\u{fe0f}'
+          assertSingleTone(original, expected, 1)
+        })
+
+        it('applies a second tone after the first one', function () {
+          const el = document.createElement('g-emoji')
+          el.textContent = '\u{270c}\u{fe0f}'
+          el.tone = '1'
+          assert.deepEqual(codepoints(el.textContent), codepoints('\u{270c}\u{1f3fb}'))
+          el.tone = '2'
+          assert.deepEqual(codepoints(el.textContent), codepoints('\u{270c}\u{1f3fc}'))
+        })
+      })
+
       describe('applying multiple tones', function () {
         it('inserts modifier after each emoji in a sequence', function () {
           // 🧑‍🤝‍🧑 person, zwj, handshake, zwj, person
