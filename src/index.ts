@@ -34,8 +34,8 @@ class GEmojiElement extends HTMLElement {
     if (this.image === null && !GEmojiElement.emojiSupportFunction()) {
       const src = this.getAttribute('fallback-src')
       if (src) {
-        this.textContent = ''
         const image = emojiImage(this)
+        this.textContent = ''
         image.src = src
         this.appendChild(image)
       }
@@ -81,7 +81,10 @@ function updateTone(el: GEmojiElement) {
 function emojiImage(el: Element) {
   const image = document.createElement('img')
   image.className = 'emoji'
-  image.alt = el.getAttribute('alias') || ''
+  const emoji = el.textContent?.trim()
+  const alias = el.getAttribute('alias') || ''
+  image.alt = emoji || alias
+  if (emoji && alias) image.setAttribute('aria-label', alias)
   image.height = 20
   image.width = 20
   return image

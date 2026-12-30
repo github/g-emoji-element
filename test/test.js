@@ -231,7 +231,7 @@ describe('g-emoji', function () {
 
     it('we provide a image tag', function () {
       const GEmoji = document.querySelector('g-emoji')
-      assert.equal(GEmoji.innerHTML, '<img class="emoji" alt="" height="20" width="20" src="test.png">')
+      assert.equal(GEmoji.innerHTML, '<img class="emoji" alt="🦖" height="20" width="20" src="test.png">')
     })
   })
 
@@ -249,12 +249,28 @@ describe('g-emoji', function () {
       assert.equal(emoji.innerHTML, '🦖')
     })
 
-    it('shows the fall back image if the function returns true', function () {
+    it('preserves the original emoji in alt and the alias as the accessible name', function () {
+      GEmojiElement.emojiSupportFunction = () => false
+      document.body.innerHTML = '<g-emoji fallback-src="test.png" alias="x">&#x274c;</g-emoji>'
+
+      const image = document.querySelector('g-emoji img')
+      assert.equal(image.alt, '\u274c')
+      assert.equal(image.getAttribute('aria-label'), 'x')
+    })
+
+    it('uses the alias as alt when no emoji is supplied', function () {
+      GEmojiElement.emojiSupportFunction = () => false
+      document.body.innerHTML = '<g-emoji fallback-src="test.png" alias="x"></g-emoji>'
+
+      assert.equal(document.querySelector('g-emoji img').alt, 'x')
+    })
+
+    it('shows the fallback image if the function returns false', function () {
       GEmojiElement.emojiSupportFunction = () => false
       document.body.innerHTML = '<g-emoji fallback-src="test.png">🦖</g-emoji>'
 
       const emoji = document.querySelector('g-emoji')
-      assert.equal(emoji.innerHTML, '<img class="emoji" alt="" height="20" width="20" src="test.png">')
+      assert.equal(emoji.innerHTML, '<img class="emoji" alt="🦖" height="20" width="20" src="test.png">')
     })
   })
 })

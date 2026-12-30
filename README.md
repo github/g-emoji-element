@@ -22,9 +22,11 @@ If a browser supports emoji, nothing happens. If a browser does not support emoj
 
 ```html
 <g-emoji fallback-src="t-rex.png" alias="T-Rex">
-  <img class="emoji" alt="T-Rex" height="20" width="20" src="t-rex.png">
+  <img class="emoji" alt="🦖" aria-label="T-Rex" height="20" width="20" src="t-rex.png">
 </g-emoji>
 ```
+
+The image keeps the original character in `alt` for clients that use alternative text when copying. If supplied, the alias remains the accessible name. When there is no character, the alias is used as the alternative text.
 
 ### Skin tones
 
